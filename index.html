@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ôn Khoa học cùng Tép</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: một cột chơi được bằng ngón tay - thanh tiến độ dính trên đỉnh, thẻ câu hỏi lớn ở giữa,
+   khung trời - nước trôi nhẹ phía sau. Chỉ một tông sáng (màn hình của một bạn lớp 4). */
+:root{
+  --bg-top:#bfe8ff; --bg-mid:#dff2fb; --bg-bot:#e8f8ee;
+  --ink:#15323f; --ink-soft:#4e707f;
+  --card:#ffffff; --card-2:#f2fafe; --line:#d4e9f4;
+  --water:#0e8fd4; --water-deep:#06618f;
+  --sun:#ffae22; --leaf:#1fae77; --coral:#ff5f5f; --violet:#7b5cff; --shrimp:#ff7a59;
+  --ok-bg:#e6f8ef; --no-bg:#ffecec;
+  --shadow:0 10px 26px rgba(8,70,102,.13);
+  --shadow-sm:0 4px 12px rgba(8,70,102,.10);
+  --r:18px;
+  --display:'Baloo 2','Segoe UI',system-ui,sans-serif;
+  --body:'Nunito','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  font-family:var(--body); color:var(--ink);
+  background:linear-gradient(170deg,var(--bg-top) 0%,var(--bg-mid) 42%,var(--bg-bot) 100%) fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0; line-height:1.5; -webkit-text-size-adjust:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg-top)}
+.wrap{max-width:740px;margin:0 auto;padding-block:18px 40px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:12px}
+
+/* ---------- khung cảnh nền ---------- */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 11s ease-in-out infinite}
+.b1{width:120px;height:120px;left:-30px;top:12%;background:radial-gradient(circle at 35% 30%,#fff,#bfe3f7)}
+.b2{width:70px;height:70px;right:8%;top:8%;background:radial-gradient(circle at 35% 30%,#fff,#ffe2ad);opacity:.7;animation-duration:8s}
+.b3{width:180px;height:180px;right:-60px;bottom:14%;background:radial-gradient(circle at 35% 30%,#fff,#cdf1dd);animation-duration:14s}
+.b4{width:46px;height:46px;left:14%;bottom:20%;background:radial-gradient(circle at 35% 30%,#fff,#c9e8ff);animation-duration:9s}
+.b5{width:30px;height:30px;left:62%;bottom:34%;background:radial-gradient(circle at 35% 30%,#fff,#ffd7cc);animation-duration:7s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+
+/* ---------- trang chủ ---------- */
+.hero{display:flex;gap:10px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#ffffff,#eaf7ff);border:2px solid #fff;border-radius:26px;
+  box-shadow:var(--shadow);padding:18px 20px;margin-bottom:22px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--water);margin:0 0 4px}
+.hero h1{font-size:clamp(1.5rem,6vw,2.1rem);font-weight:800;color:var(--water-deep)}
+.lead{margin:6px 0 0;color:var(--ink-soft);font-size:.92rem;max-width:34ch}
+.hero-art{flex:0 0 118px;width:118px}
+.mascot{width:100%;height:auto;display:block}
+.hero-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.pill b{color:var(--water-deep)}
+.pill svg{width:16px;height:16px}
+button.pill{border-color:#ffe0b3;background:#fff8ec;color:#a66a00}
+.sec{font-size:1.02rem;margin:22px 0 10px;color:var(--water-deep);display:flex;align-items:center;gap:8px}
+.sec::after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;gap:12px}
+.topics{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.types{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.big{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;
+  background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;
+  box-shadow:var(--shadow-sm);transition:transform .14s ease,box-shadow .14s ease,border-color .14s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--water)}
+.tile .ic{flex:0 0 46px;width:46px;height:46px;border-radius:14px;padding:9px;color:#fff}
+.tile .ic svg{display:block;width:100%;height:100%}
+.tile .tl{min-width:0}
+.tile .tl b{display:block;font-family:var(--display);font-size:1.02rem;line-height:1.2}
+.tile .tl span{font-size:.78rem;color:var(--ink-soft)}
+.tile.sm{padding:11px 12px}
+.tile.sm .ic{flex-basis:34px;width:34px;height:34px;border-radius:11px;padding:7px}
+.tile.sm .tl b{font-size:.92rem}
+.c-water{background:linear-gradient(140deg,#2ab0f5,var(--water-deep))}
+.c-air{background:linear-gradient(140deg,#8fd3ef,#2f8ba8)}
+.c-wind{background:linear-gradient(140deg,#9ad7c4,#17876b)}
+.c-light{background:linear-gradient(140deg,#ffd166,#f08a00)}
+.c-sound{background:linear-gradient(140deg,#b3a6ff,#5b3fd6)}
+.c-exam{background:linear-gradient(140deg,#ff9d7e,#e8452f)}
+.c-wrong{background:linear-gradient(140deg,#ffc46b,#e07c00)}
+.c-cards{background:linear-gradient(140deg,#7ad3ff,#0b6fa8)}
+.tile .cnt{margin-left:auto;font-family:var(--display);font-weight:700;color:var(--ink-soft);font-size:.85rem;white-space:nowrap}
+.tile:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ---------- thanh trên khi làm bài ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;align-items:center;gap:10px;
+  padding:10px 0 12px;background:linear-gradient(180deg,var(--bg-top) 62%,rgba(223,242,251,0))}
+.icon-btn{width:40px;height:40px;flex:0 0 40px;border-radius:13px;border:2px solid var(--line);background:#fff;
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);padding:9px;color:var(--water-deep)}
+.icon-btn svg{width:100%;height:100%}
+.bar{flex:1;min-width:0;height:14px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--leaf),#7fe0b4);transition:width .35s ease}
+.meta{display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--water-deep);white-space:nowrap}
+.streak{display:inline-flex;align-items:center;gap:3px;background:#fff4e2;border:2px solid #ffd79a;color:#b35e00;
+  border-radius:999px;padding:2px 8px;font-size:.8rem}
+.streak svg{width:14px;height:14px}
+.clock{display:inline-flex;align-items:center;gap:4px;background:#eaf6fd;border:2px solid #bfe3f7;
+  color:var(--water-deep);border-radius:999px;padding:2px 9px;font-size:.82rem;font-variant-numeric:tabular-nums}
+.clock svg{width:14px;height:14px}
+.clock.warn{background:#ffecec;border-color:#ffc0c0;color:#c02f2f;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+/* ---------- thẻ câu hỏi ---------- */
+.qcard{background:var(--card);border:2px solid #fff;border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.73rem;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;background:#eaf6fd;color:var(--water-deep);border-radius:999px;padding:4px 10px}
+.chip.ghost{background:#f4f6f8;color:var(--ink-soft)}
+.qtext{font-size:clamp(1.05rem,4.2vw,1.28rem);font-weight:700;line-height:1.35;margin-bottom:14px}
+.qhint{font-size:.82rem;color:var(--ink-soft);margin:-8px 0 12px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;min-width:0;
+  background:var(--card-2);border:2px solid var(--line);border-radius:15px;padding:12px 13px;
+  font-size:.96rem;transition:transform .1s ease,border-color .14s,background .14s}
+.opt:hover{border-color:var(--water);transform:translateX(2px)}
+.opt .k{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;border:2px solid var(--line);font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--water-deep)}
+.opt.sel{border-color:var(--water);background:#e7f5ff}
+.opt.sel .k{background:var(--water);border-color:var(--water);color:#fff}
+.opt.ok{border-color:var(--leaf);background:var(--ok-bg)}
+.opt.ok .k{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.opt.no{border-color:var(--coral);background:var(--no-bg)}
+.opt.no .k{background:var(--coral);border-color:var(--coral);color:#fff}
+.locked .opt,.locked .tf-b,.locked .mitem,.locked .word,.locked .slot{pointer-events:none}
+.locked .opt:hover{transform:none}
+
+/* đúng - sai */
+.tf{display:grid;gap:9px}
+.tf-row{display:flex;align-items:center;gap:10px;background:var(--card-2);border:2px solid var(--line);
+  border-radius:15px;padding:10px 11px}
+.tf-row p{margin:0;flex:1;min-width:0;font-size:.94rem}
+.tf-row .ltr{flex:0 0 18px;font-family:var(--display);font-weight:700;color:var(--water)}
+.tf-btns{display:flex;gap:6px;flex:0 0 auto}
+.tf-b{width:40px;height:38px;border-radius:12px;border:2px solid var(--line);background:#fff;
+  font-family:var(--display);font-weight:700;font-size:1rem;color:var(--ink-soft)}
+.tf-b.on[data-v="1"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.tf-b.on[data-v="0"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.tf-row.ok{border-color:var(--leaf);background:var(--ok-bg)}
+.tf-row.no{border-color:var(--coral);background:var(--no-bg)}
+
+/* nối cột */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mcol{display:grid;gap:9px;align-content:start;min-width:0}
+.mhead{font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.mitem{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;background:var(--card-2);
+  border:2px solid var(--line);border-radius:14px;padding:10px;font-size:.89rem;transition:border-color .14s,background .14s}
+.mitem .tag{flex:0 0 24px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:#fff;border:2px solid var(--line);font-family:var(--display);font-weight:700;font-size:.8rem}
+.mitem span{min-width:0}
+.mitem.active{border-color:var(--violet);background:#f1edff}
+.mitem.p0{border-color:var(--water)}.mitem.p0 .tag{background:var(--water);color:#fff;border-color:var(--water)}
+.mitem.p1{border-color:var(--sun)}.mitem.p1 .tag{background:var(--sun);color:#fff;border-color:var(--sun)}
+.mitem.p2{border-color:var(--leaf)}.mitem.p2 .tag{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.mitem.p3{border-color:var(--violet)}.mitem.p3 .tag{background:var(--violet);color:#fff;border-color:var(--violet)}
+.mitem.no{background:var(--no-bg);border-color:var(--coral)}
+.mitem.ok{background:var(--ok-bg);border-color:var(--leaf)}
+
+/* điền từ */
+.blankline{font-size:1.02rem;line-height:1.95;margin-bottom:14px}
+.slot{min-width:132px;border:none;border-bottom:3px dashed var(--water);
+  background:#f0f9ff;border-radius:8px 8px 0 0;padding:3px 10px;font-family:var(--display);font-weight:700;
+  color:var(--water-deep);text-align:center;font-size:1rem}
+.slot.empty{color:#9fbccb}
+.slot.ok{border-bottom-color:var(--leaf);background:var(--ok-bg);color:#12764f}
+.slot.no{border-bottom-color:var(--coral);background:var(--no-bg);color:#b62222}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;
+  font-size:.88rem;color:var(--water-deep);transition:transform .1s,border-color .14s}
+.word:hover{border-color:var(--water);transform:translateY(-2px)}
+.word.used{opacity:.35;pointer-events:none}
+
+/* ---------- phản hồi ---------- */
+.fb{margin-top:14px;border-radius:20px;padding:14px 16px;border:2px solid;animation:pop .28s ease}
+.fb.ok{background:var(--ok-bg);border-color:#9ee0bf}
+.fb.no{background:var(--no-bg);border-color:#ffc0c0}
+.fb h3{font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.fb.ok h3{color:#14714c}.fb.no h3{color:#c02f2f}
+.fb h3 svg{width:22px;height:22px;flex:0 0 22px}
+.fb p{margin:7px 0 0;font-size:.92rem;color:#2d4a56}
+.fb ul{margin:7px 0 0;padding-left:20px;font-size:.9rem;color:#2d4a56}
+.fb li{margin:2px 0}
+.fb .key{font-weight:800}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-width:140px;border:2px solid transparent;border-radius:16px;padding:13px 18px;
+  font-family:var(--display);font-weight:700;font-size:1rem;box-shadow:var(--shadow-sm);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(140deg,#2ab0f5,var(--water-deep));color:#fff}
+.btn-sun{background:linear-gradient(140deg,#ffc45c,#ef8f00);color:#4a2c00}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--water-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ---------- kết quả ---------- */
+.result{position:relative;background:var(--card);border:2px solid #fff;border-radius:26px;box-shadow:var(--shadow);
+  padding:22px 20px;text-align:center;overflow:hidden}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rtop{position:relative}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.stars svg{width:44px;height:44px;color:#dfe9ee}
+.stars svg.on{color:var(--sun)}
+.score{font-family:var(--display);font-size:2.6rem;font-weight:800;color:var(--water-deep);line-height:1;
+  font-variant-numeric:tabular-nums}
+.score small{font-size:1rem;color:var(--ink-soft);font-weight:700}
+.rmsg{margin:8px auto 0;max-width:38ch;color:var(--ink-soft)}
+.rmascot{width:96px;margin:4px auto 0}
+.rlist{text-align:left;margin-top:18px;display:grid;gap:8px}
+.rlist h3{font-size:.95rem;color:#c02f2f}
+.rrow{display:flex;gap:9px;align-items:flex-start;background:var(--no-bg);border:2px solid #ffd4d4;
+  border-radius:14px;padding:9px 11px;font-size:.88rem}
+.rrow b{flex:0 0 auto;font-family:var(--display);color:#c02f2f}
+
+/* ---------- thẻ tự luận ---------- */
+.card3d{perspective:1400px;margin-top:12px}
+.card-in{position:relative;transition:transform .5s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;min-height:320px}
+.card3d.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:2px solid #fff;
+  border-radius:24px;box-shadow:var(--shadow);padding:20px;overflow:auto;text-align:left}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fffdf5,#f1fbff)}
+.face h3{font-size:1.06rem;margin-bottom:6px}
+.face ul{margin:8px 0 0;padding-left:20px;font-size:.93rem}
+.face li{margin:4px 0}
+.face .tap{margin-top:14px;font-size:.78rem;color:var(--ink-soft)}
+.cardbar{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cardbar .btn{flex:0 0 auto;min-width:0;padding:11px 16px}
+.cardbar .mid{flex:1;text-align:center;font-family:var(--display);font-weight:700;color:var(--water-deep)}
+
+.hop{animation:hop .6s ease}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.shake{animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-3deg)}50%{transform:translateX(7px) rotate(3deg)}80%{transform:translateX(-4px)}}
+.foot{margin-top:26px;text-align:center;font-size:.78rem;color:var(--ink-soft)}
+@media (max-width:430px){
+  .hero{flex-direction:column-reverse;align-items:flex-start;padding:16px}
+  .hero-art{flex-basis:92px;width:92px;align-self:flex-end;margin-bottom:-6px}
+  .match{grid-template-columns:1fr}
+  .tf-row{flex-wrap:wrap}
+  .tf-row p{flex:1 1 100%;order:2}
+  .tf-btns{order:3;margin-left:auto}
+  .btn{min-width:120px}
+  .timed .streak{display:none !important}
+  .meta{font-size:.82rem;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+
+<div class="scene" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="blob b4"></div><div class="blob b5"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.5c3.6 4.3 6.2 7.3 6.2 10.3a6.2 6.2 0 0 1-12.4 0c0-3 2.6-6 6.2-10.3z" fill="currentColor"/><path d="M9.6 12.6c0 2 1.2 3.2 2.6 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7.5" cy="8" r="3.4"/><circle cx="15.5" cy="5.6" r="2.3"/><circle cx="12.5" cy="15.5" r="4.2"/><circle cx="19" cy="16" r="2.7"/></g></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 7h11a3 3 0 1 0-3-3"/><path d="M2 12h15"/><path d="M2 17h9a3 3 0 1 1-3 3"/></g></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 1.8v3"/><path d="M12 19.2v3"/><path d="M1.8 12h3"/><path d="M19.2 12h3"/><path d="M4.8 4.8l2.1 2.1"/><path d="M17.1 17.1l2.1 2.1"/><path d="M19.2 4.8l-2.1 2.1"/><path d="M6.9 17.1l-2.1 2.1"/></g></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9h3l5-4v14l-5-4h-3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15.3 8.6a5 5 0 0 1 0 6.8"/><path d="M18.2 6a9 9 0 0 1 0 12"/></g></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9h3l5-4v14l-5-4h-3z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15.5 9.5l5 5"/><path d="M20.5 9.5l-5 5"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="6.5" r="2.3"/><rect x="9.5" y="5.3" width="11" height="2.4" rx="1.2"/><circle cx="5" cy="12" r="2.3"/><rect x="9.5" y="10.8" width="11" height="2.4" rx="1.2"/><circle cx="5" cy="17.5" r="2.3"/><rect x="9.5" y="16.3" width="8" height="2.4" rx="1.2"/></g></symbol>
+  <symbol id="i-tf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2.5 8.5l3 3 5.5-6"/><path d="M14.5 6.5l6.5 6.5"/><path d="M21 6.5l-6.5 6.5"/><path d="M4 19h16"/></g></symbol>
+  <symbol id="i-ms" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="2.5" y="3.5" width="8" height="8" rx="2.4"/><rect x="2.5" y="14" width="8" height="8" rx="2.4"/><path d="M4.4 7.4l1.8 1.8 3-3.4"/><path d="M4.4 17.9l1.8 1.8 3-3.4"/><path d="M14 7.5h7.5"/><path d="M14 18h7.5"/></g></symbol>
+  <symbol id="i-match" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2.5 6.5h5"/><path d="M2.5 17.5h5"/><path d="M16.5 6.5h5"/><path d="M16.5 17.5h5"/><path d="M7.5 6.5c5 0 4 11 9 11"/><path d="M7.5 17.5c5 0 4-11 9-11"/></g></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path d="M6.5 16.8l9.6-9.6 3 3-9.6 9.6H6.5z" fill="currentColor"/><path d="M3 21.5h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.4 4.6l1.4-1.4a1.6 1.6 0 0 1 2.3 0l1.7 1.7a1.6 1.6 0 0 1 0 2.3l-1.4 1.4z" fill="currentColor"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><path d="M6.5 3h11v4.5a5.5 5.5 0 0 1-11 0z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 13v4.5"/><path d="M7.5 21h9"/><path d="M6.5 4.5H4a3 3 0 0 0 3 3"/><path d="M17.5 4.5H20a3 3 0 0 1-3 3"/></g></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5v5h-5"/></g></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="2.5" y="4.5" width="13" height="15" rx="3"/><path d="M18.5 7.5a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7"/><path d="M6.5 9h5"/><path d="M6.5 13h3"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.5 9.6l6.6-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M13 2.5s5.5 4.8 5.5 9.3a6.5 6.5 0 0 1-13 0c0-2 1.3-3.9 2.6-5 .3 2.3 1.4 3 2.1 3 .2-3.3 2.8-5.3 2.8-7.3z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 6.4V12l3.7 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5l-7.5 7.5 7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7 12.5l3.2 3.2L17 8.5" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M8.5 8.5l7 7"/><path d="M15.5 8.5l-7 7"/></g></symbol>
+  <symbol id="i-mascot" viewBox="0 0 160 150">
+    <ellipse cx="80" cy="140" rx="44" ry="6" fill="#0e8fd4" opacity=".12"/>
+    <g fill="#ff9d85"><path d="M74 118L50 134l8-22z"/><path d="M74 118l-6 22 12-20z"/><path d="M74 118l17 17-7-21z"/></g>
+    <path d="M108 54C78 28 42 46 40 78c-2 26 16 40 36 38" fill="none" stroke="#ff7a59" stroke-width="26" stroke-linecap="round"/>
+    <path d="M103 61C81 43 56 56 54 78" fill="none" stroke="#ffb49e" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <g stroke="#ff9d85" stroke-width="4" stroke-linecap="round" fill="none"><path d="M45 93l-14 6"/><path d="M55 105l-12 10"/><path d="M68 112l-7 14"/></g>
+    <g stroke="#15323f" stroke-width="3" stroke-linecap="round" fill="none"><path d="M118 44q20-16 32-8"/><path d="M116 35q12-21 30-23"/></g>
+    <circle cx="108" cy="50" r="8" fill="#fff"/><circle cx="110" cy="51" r="4" fill="#15323f"/><circle cx="112" cy="48.6" r="1.4" fill="#fff"/>
+    <path d="M100 63q8 7 16 0" fill="none" stroke="#15323f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="136" cy="78" r="6" fill="#fff" opacity=".75"/><circle cx="149" cy="64" r="4" fill="#fff" opacity=".6"/><circle cx="131" cy="97" r="3" fill="#fff" opacity=".55"/>
+  </symbol>
+</defs></svg>
+
+<div class="wrap">
+
+  <!-- ================= TRANG CHỦ ================= -->
+  <section id="home" class="screen">
+    <header class="hero">
+      <div class="hero-txt">
+        <p class="eyebrow">Khoa học lớp 4 · Kết nối tri thức</p>
+        <h1>Ôn Khoa học cùng Tép</h1>
+        <p class="lead">50 câu trắc nghiệm ôn giữa kì I và 20 thẻ tự luận, lấy từ bộ đề bài 1 đến bài 10.</p>
+        <div class="hero-row">
+          <span class="pill" id="bestPill"><svg aria-hidden="true"><use href="#i-star"/></svg> Điểm cao nhất: <b id="bestVal">chưa có</b></span>
+          <button class="pill" id="soundToggle" type="button" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#i-sound" id="soundIcon"/></svg><span id="soundLabel">Âm thanh: Bật</span>
+          </button>
+          <button class="pill" id="timeToggle" type="button" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-clock"/></svg><span id="timeLabel">Đếm giờ: Tắt</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-art"><svg class="mascot" id="heroMascot" viewBox="0 0 160 150" role="img" aria-label="Bạn tép đang ôn bài"><use href="#i-mascot"/></svg></div>
+    </header>
+
+    <h2 class="sec">Ôn theo chủ đề</h2>
+    <div class="grid topics" id="topicGrid"></div>
+
+    <h2 class="sec">Ôn theo dạng bài</h2>
+    <div class="grid types" id="typeGrid"></div>
+
+    <h2 class="sec">Thử sức</h2>
+    <div class="grid big" id="extraGrid"></div>
+
+    <p class="foot">Mẹo nhỏ: làm sai không sao cả — app sẽ nhớ lại những câu đó để Tép ôn thêm.</p>
+  </section>
+
+  <!-- ================= LÀM BÀI ================= -->
+  <section id="quiz" class="screen" hidden>
+    <div class="topbar">
+      <button class="icon-btn" id="quitBtn" type="button" title="Về trang chính" aria-label="Về trang chính"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="meta">
+        <span id="progTxt">1/1</span>
+        <span class="streak" id="streakBox" hidden><svg aria-hidden="true"><use href="#i-flame"/></svg><b id="streakVal">0</b></span>
+        <span class="clock" id="clockBox" hidden><svg aria-hidden="true"><use href="#i-clock"/></svg><b id="clockVal">00:00</b></span>
+      </div>
+      <button class="icon-btn" id="soundBtn2" type="button" title="Bật / tắt âm thanh" aria-label="Bật hoặc tắt âm thanh"><svg aria-hidden="true"><use href="#i-sound" id="soundIcon2"/></svg></button>
+    </div>
+
+    <div class="qcard" id="qcard">
+      <div class="qhead">
+        <span class="chip" id="qType">Dạng</span>
+        <span class="chip ghost" id="qNum">Câu</span>
+        <span class="chip ghost" id="qTopic">Chủ đề</span>
+      </div>
+      <h2 class="qtext" id="qText"></h2>
+      <p class="qhint" id="qHint" hidden></p>
+      <div id="qBody"></div>
+    </div>
+
+    <div id="fb" hidden></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="checkBtn" type="button" disabled>Kiểm tra</button>
+      <button class="btn btn-sun" id="nextBtn" type="button" hidden>Câu tiếp theo</button>
+    </div>
+  </section>
+
+  <!-- ================= KẾT QUẢ ================= -->
+  <section id="result" class="screen" hidden>
+    <div class="result">
+      <canvas id="confetti" aria-hidden="true"></canvas>
+      <div class="rtop">
+        <svg class="mascot rmascot" id="resMascot" viewBox="0 0 160 150" role="img" aria-label="Bạn tép chúc mừng"><use href="#i-mascot"/></svg>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+        <p class="score"><span id="scoreVal">0</span><small id="scoreOf">/0 câu</small></p>
+        <h2 id="resTitle">Xong rồi!</h2>
+        <p class="rmsg" id="resMsg"></p>
+      </div>
+      <div class="rlist" id="resWrong"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="againBtn" type="button">Làm lại</button>
+        <button class="btn btn-sun" id="fixBtn" type="button" hidden>Ôn ngay câu sai</button>
+        <button class="btn btn-ghost" id="homeBtn" type="button">Về trang chính</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THẺ TỰ LUẬN ================= -->
+  <section id="cards" class="screen" hidden>
+    <div class="topbar">
+      <button class="icon-btn" id="quitBtn2" type="button" title="Về trang chính" aria-label="Về trang chính"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="bar"><i id="barFill2"></i></div>
+      <div class="meta"><span id="cardProg">1/20</span></div>
+    </div>
+    <div class="card3d" id="card3d">
+      <div class="card-in">
+        <div class="face front">
+          <div class="qhead"><span class="chip" id="cardTopic">Chủ đề</span><span class="chip ghost" id="cardNum">Câu</span></div>
+          <h3 id="cardQ"></h3>
+          <p class="tap">Chạm vào thẻ để xem đáp án mẫu.</p>
+        </div>
+        <div class="face back">
+          <div class="qhead"><span class="chip">Đáp án mẫu</span></div>
+          <h3 id="cardQ2"></h3>
+          <ul id="cardA"></ul>
+          <p class="tap">Chạm lần nữa để lật về câu hỏi.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cardbar">
+      <button class="btn btn-ghost" id="prevCard" type="button">← Trước</button>
+      <span class="mid" id="cardHint">Tự trả lời trong đầu rồi lật thẻ nhé!</span>
+      <button class="btn btn-primary" id="nextCard" type="button">Sau →</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ================== DỮ LIỆU LẤY TỪ BỘ ĐỀ ÔN KHOA HỌC LỚP 4 (BÀI 1 - BÀI 10) ================== */
+var TOPICS = [
+  {k:'nuoc',     n:'Nước và vòng tuần hoàn', d:'Tính chất, ba thể, làm sạch nước', ic:'i-water', c:'c-water'},
+  {k:'khongkhi', n:'Không khí',              d:'Thành phần, tính chất, bảo vệ bầu không khí', ic:'i-air', c:'c-air'},
+  {k:'giobao',   n:'Gió và bão',             d:'Gió hình thành, phòng tránh bão', ic:'i-wind', c:'c-wind'},
+  {k:'anhsang',  n:'Ánh sáng',               d:'Nguồn sáng, đường truyền, bảo vệ mắt', ic:'i-light', c:'c-light'},
+  {k:'amthanh',  n:'Âm thanh',               d:'Vật rung động, truyền âm, tiếng ồn', ic:'i-sound', c:'c-sound'}
+];
+var TYPES = [
+  {k:'mcq',   n:'Chọn đáp án đúng', ic:'i-list',  c:'c-water'},
+  {k:'tf',    n:'Đúng – Sai',       ic:'i-tf',    c:'c-wind'},
+  {k:'ms',    n:'Chọn nhiều đáp án',ic:'i-ms',    c:'c-air'},
+  {k:'match', n:'Nối cột',          ic:'i-match', c:'c-sound'},
+  {k:'fill',  n:'Điền từ',          ic:'i-fill',  c:'c-light'}
+];
+var BANK = ['nóng chảy','ngưng tụ','ô-xi','ni-tơ','rung động','đường thẳng','quang hợp','nguồn nước','chất khí','Mặt Trời'];
+
+var Q = [
+/* ---------- Dạng 1: 30 câu chọn một đáp án ---------- */
+{id:1,type:'mcq',topic:'nuoc',q:'Nước có những tính chất nào sau đây?',
+ o:[['Không màu, không mùi, không vị, không có hình dạng nhất định.',1],['Có màu trắng, có mùi, có vị ngọt.',0],['Có hình dạng cố định, không chảy được.',0],['Có màu xanh, không mùi, có vị mặn.',0]],
+ ex:'Nước không màu, không mùi, không vị và mang hình dạng của vật chứa nó. Nước còn chảy từ cao xuống thấp và lan ra mọi phía.'},
+{id:2,type:'mcq',topic:'nuoc',q:'Nước có thể hòa tan được chất nào sau đây?',
+ o:[['Cát.',0],['Muối ăn.',1],['Sỏi.',0],['Dầu ăn.',0]],
+ ex:'Nước hòa tan được một số chất như muối, đường. Cát, sỏi, dầu ăn thì không tan trong nước.'},
+{id:3,type:'mcq',topic:'nuoc',q:'Vai trò nào sau đây không phải là vai trò của nước đối với đời sống?',
+ o:[['Cung cấp nước cho sinh hoạt.',0],['Giúp cây cối sinh trưởng.',0],['Làm nguyên liệu để sản xuất điện ở một số nhà máy thủy điện.',0],['Thay thế hoàn toàn thức ăn của con người.',1]],
+ ex:'Nước rất cần thiết nhưng không thay thế được thức ăn — cơ thể vẫn cần chất dinh dưỡng từ thức ăn.'},
+{id:4,type:'mcq',topic:'nuoc',q:'Khi nước được đun nóng đến nhiệt độ thích hợp, nước chuyển từ thể lỏng sang thể gì?',
+ o:[['Thể rắn.',0],['Thể khí.',1],['Thể đặc.',0],['Thể mềm.',0]],
+ ex:'Lỏng chuyển sang khí gọi là sự bay hơi. Nước sôi bốc hơi chính là ví dụ.'},
+{id:5,type:'mcq',topic:'nuoc',q:'Hiện tượng nào sau đây thể hiện sự ngưng tụ của nước?',
+ o:[['Nước đá tan thành nước.',0],['Nước trong nồi sôi bốc hơi.',0],['Hơi nước gặp lạnh tạo thành những giọt nước.',1],['Nước đóng băng thành đá.',0]],
+ ex:'Ngưng tụ là khí chuyển thành lỏng: hơi nước gặp lạnh đọng lại thành giọt nước.'},
+{id:6,type:'mcq',topic:'nuoc',q:'Trong vòng tuần hoàn của nước trong tự nhiên, nước ở sông, hồ, biển bay hơi nhờ nguồn năng lượng chủ yếu nào?',
+ o:[['Ánh sáng và nhiệt từ Mặt Trời.',1],['Ánh sáng từ đèn điện.',0],['Nhiệt từ lòng đất.',0],['Gió thổi từ trên núi xuống.',0]],
+ ex:'Mặt Trời cung cấp nhiệt làm nước bay hơi, hơi nước lên cao gặp lạnh ngưng tụ thành mây rồi tạo mưa.'},
+{id:7,type:'mcq',topic:'nuoc',q:'Nguyên nhân nào sau đây có thể gây ô nhiễm nguồn nước?',
+ o:[['Trồng cây ven hồ.',0],['Thu gom rác đúng nơi quy định.',0],['Xả nước thải chưa qua xử lí xuống sông, hồ.',1],['Vệ sinh khu vực xung quanh giếng nước.',0]],
+ ex:'Nước thải chưa xử lí, rác và hóa chất thải xuống sông hồ làm nguồn nước bị ô nhiễm.'},
+{id:8,type:'mcq',topic:'nuoc',q:'Việc làm nào sau đây góp phần bảo vệ nguồn nước?',
+ o:[['Vứt túi ni-lông xuống ao, hồ.',0],['Đổ hóa chất xuống cống thoát nước.',0],['Sử dụng nước tiết kiệm, không xả rác xuống nguồn nước.',1],['Rửa bình thuốc bảo vệ thực vật ở ao, hồ.',0]],
+ ex:'Tiết kiệm nước và giữ vệ sinh nguồn nước là cách bảo vệ nguồn nước mà ai cũng làm được.'},
+{id:9,type:'mcq',topic:'nuoc',q:'Biện pháp nào thường được dùng để loại bỏ chất bẩn không tan có kích thước lớn trong nước?',
+ o:[['Lọc nước.',1],['Đun sôi nước.',0],['Làm đông nước.',0],['Phơi nước dưới ánh nắng.',0]],
+ ex:'Lọc giữ lại chất bẩn không tan. Đun sôi thì diệt vi sinh vật, không loại bỏ được rác bẩn.'},
+{id:10,type:'mcq',topic:'khongkhi',q:'Không khí có ở đâu?',
+ o:[['Chỉ có ở ngoài trời.',0],['Chỉ có trong phòng học.',0],['Có ở khắp nơi xung quanh chúng ta và trong các vật rỗng.',1],['Chỉ có ở những nơi có cây xanh.',0]],
+ ex:'Không khí có ở khắp nơi, kể cả trong những khoảng trống và vật rỗng.'},
+{id:11,type:'mcq',topic:'khongkhi',q:'Thành phần nào chiếm tỉ lệ lớn nhất trong không khí?',
+ o:[['Khí ô-xi.',0],['Khí ni-tơ.',1],['Khí các-bô-níc.',0],['Hơi nước.',0]],
+ ex:'Ni-tơ khoảng 78%, ô-xi khoảng 21%, còn lại khoảng 1% là các khí khác.'},
+{id:12,type:'mcq',topic:'khongkhi',q:'Không khí có tính chất nào sau đây?',
+ o:[['Không màu, không mùi, không vị và có thể bị nén lại.',1],['Có màu trắng và có vị ngọt.',0],['Có hình dạng cố định.',0],['Không chiếm chỗ và không có khối lượng.',0]],
+ ex:'Không khí không màu, không mùi, không vị, không có hình dạng nhất định, có thể bị nén lại hoặc giãn ra, có khối lượng và chiếm chỗ.'},
+{id:13,type:'mcq',topic:'khongkhi',q:'Thành phần nào của không khí cần thiết cho sự cháy và sự hô hấp của con người, động vật?',
+ o:[['Khí ni-tơ.',0],['Khí các-bô-níc.',0],['Khí ô-xi.',1],['Hơi nước.',0]],
+ ex:'Ô-xi duy trì sự cháy và sự hô hấp. Thiếu ô-xi thì nến tắt, người và động vật không thở được.'},
+{id:14,type:'mcq',topic:'khongkhi',q:'Vai trò nào sau đây thể hiện tầm quan trọng của không khí đối với sự sống?',
+ o:[['Giúp con người và động vật hô hấp.',1],['Giúp cây xanh không cần nước vẫn sống.',0],['Làm cho mọi vật tự phát sáng.',0],['Thay thế hoàn toàn chất dinh dưỡng.',0]],
+ ex:'Không khí cung cấp ô-xi cho hô hấp và các-bô-níc cho cây quang hợp.'},
+{id:15,type:'mcq',topic:'khongkhi',q:'Việc làm nào sau đây góp phần giữ gìn bầu không khí trong lành?',
+ o:[['Đốt rác thường xuyên.',0],['Trồng nhiều cây xanh.',1],['Đốt rơm rạ ngoài đồng.',0],['Xả khói bụi không qua xử lí.',0]],
+ ex:'Trồng cây, không đốt rác bừa bãi, xử lí khói bụi đúng quy định giúp không khí trong lành.'},
+{id:16,type:'mcq',topic:'giobao',q:'Gió được hình thành do đâu?',
+ o:[['Không khí chuyển động.',1],['Nước chuyển động.',0],['Đất chuyển động.',0],['Ánh sáng chuyển động.',0]],
+ ex:'Gió là không khí chuyển động. Gió giúp làm mát, phơi khô, đẩy thuyền buồm, chạy máy phát điện.'},
+{id:17,type:'mcq',topic:'giobao',q:'Khi có bão, em nên làm gì?',
+ o:[['Ra ngoài xem cây cối đổ.',0],['Đứng dưới gốc cây lớn.',0],['Ở trong nhà kiên cố, đóng cửa và theo dõi thông tin hướng dẫn.',1],['Đi ra sông, hồ để quan sát mực nước.',0]],
+ ex:'Khi bão: ở trong nhà kiên cố, đóng chặt cửa, theo dõi dự báo, tránh xa cây to, cột điện và vùng ngập nước.'},
+{id:18,type:'mcq',topic:'anhsang',q:'Vật nào sau đây là nguồn sáng?',
+ o:[['Mặt Trăng.',0],['Quyển sách.',0],['Mặt Trời.',1],['Chiếc bàn.',0]],
+ ex:'Nguồn sáng là vật tự phát ra ánh sáng. Mặt Trăng, quyển sách, chiếc bàn chỉ hắt lại ánh sáng chiếu tới.'},
+{id:19,type:'mcq',topic:'anhsang',q:'Ánh sáng truyền theo đường nào trong môi trường trong suốt và đồng tính?',
+ o:[['Đường cong.',0],['Đường thẳng.',1],['Đường gấp khúc.',0],['Đường tròn.',0]],
+ ex:'Ánh sáng truyền theo đường thẳng — vì vậy khi ba lỗ trên ba tấm bìa thẳng hàng thì ánh sáng mới đi qua được.'},
+{id:20,type:'mcq',topic:'anhsang',q:'Khi chiếu đèn pin vào một bức tường, ta nhìn thấy ánh sáng trên bức tường vì:',
+ o:[['Bức tường tự phát ra ánh sáng.',0],['Ánh sáng từ đèn pin chiếu đến bức tường và bị hắt lại.',1],['Bức tường có chứa khí ô-xi.',0],['Bức tường hấp thụ toàn bộ ánh sáng.',0]],
+ ex:'Ta nhìn thấy vật khi có ánh sáng từ vật truyền vào mắt. Bức tường hắt lại ánh sáng của đèn pin.'},
+{id:21,type:'mcq',topic:'anhsang',q:'Ánh sáng có vai trò nào sau đây đối với con người?',
+ o:[['Giúp con người nhìn thấy các vật.',1],['Giúp con người nghe rõ âm thanh.',0],['Giúp con người ngửi được mùi hương.',0],['Giúp con người nếm được thức ăn.',0]],
+ ex:'Nhờ ánh sáng ta nhìn thấy và nhận biết được các vật để học tập, lao động, đi lại.'},
+{id:22,type:'mcq',topic:'anhsang',q:'Cây xanh cần ánh sáng chủ yếu để làm gì?',
+ o:[['Hô hấp bằng mang.',0],['Thực hiện quá trình quang hợp, tạo chất dinh dưỡng.',1],['Hấp thụ âm thanh.',0],['Tạo ra đất để sinh trưởng.',0]],
+ ex:'Ánh sáng cung cấp năng lượng cho cây quang hợp, nhờ đó cây tạo chất dinh dưỡng và lớn lên.'},
+{id:23,type:'mcq',topic:'anhsang',q:'Việc làm nào giúp bảo vệ mắt khi học tập?',
+ o:[['Đọc sách trong phòng thiếu ánh sáng.',0],['Ngồi quá gần màn hình máy tính.',0],['Đọc sách ở nơi đủ ánh sáng và giữ khoảng cách phù hợp.',1],['Đọc sách khi đang nằm.',0]],
+ ex:'Học ở nơi đủ sáng, ngồi đúng tư thế, không nhìn trực tiếp vào nguồn sáng mạnh và cho mắt nghỉ ngơi.'},
+{id:24,type:'mcq',topic:'amthanh',q:'Âm thanh được tạo ra khi nào?',
+ o:[['Khi vật đứng yên.',0],['Khi vật rung động.',1],['Khi vật thay đổi màu sắc.',0],['Khi vật được chiếu sáng.',0]],
+ ex:'Vật rung động thì phát ra âm thanh: mặt trống, dây đàn, dây thanh quản.'},
+{id:25,type:'mcq',topic:'amthanh',q:'Âm thanh có thể truyền qua những môi trường nào?',
+ o:[['Chỉ truyền qua không khí.',0],['Chỉ truyền qua chất lỏng.',0],['Chỉ truyền qua chất rắn.',0],['Chất rắn, chất lỏng và chất khí.',1]],
+ ex:'Âm thanh truyền được qua cả ba: áp tai vào mặt bàn nghe tiếng gõ (rắn), nghe tiếng gõ dưới nước (lỏng), nghe tiếng nói (khí).'},
+{id:26,type:'mcq',topic:'amthanh',q:'Bộ phận nào của cơ thể người giúp chúng ta tiếp nhận âm thanh?',
+ o:[['Mắt.',0],['Tai.',1],['Mũi.',0],['Lưỡi.',0]],
+ ex:'Tai tiếp nhận âm thanh, vì vậy cần bảo vệ tai khỏi tiếng ồn quá lớn.'},
+{id:27,type:'mcq',topic:'amthanh',q:'Khi gõ vào mặt trống, mặt trống rung động và phát ra âm thanh. Nếu mặt trống không rung động thì điều gì xảy ra?',
+ o:[['Âm thanh phát ra to hơn.',0],['Âm thanh phát ra nhỏ hơn.',0],['Không có âm thanh phát ra từ mặt trống.',1],['Âm thanh chuyển thành ánh sáng.',0]],
+ ex:'Không rung động thì không có âm thanh — đặt tay lên mặt trống cho ngừng rung, tiếng trống tắt ngay.'},
+{id:28,type:'mcq',topic:'amthanh',q:'Khi đứng gần nguồn âm, ta thường nghe thấy âm thanh như thế nào so với khi đứng xa?',
+ o:[['To hơn.',1],['Nhỏ hơn.',0],['Không nghe thấy.',0],['Không thay đổi trong mọi trường hợp.',0]],
+ ex:'Càng xa nguồn âm, âm thanh nghe được càng nhỏ dần.'},
+{id:29,type:'mcq',topic:'amthanh',q:'Âm thanh truyền qua môi trường nào sau đây?',
+ o:[['Chỉ truyền qua không khí.',0],['Chỉ truyền qua nước.',0],['Chỉ truyền qua kim loại.',0],['Truyền qua chất rắn, chất lỏng và chất khí.',1]],
+ ex:'Giống câu trên: âm thanh truyền qua cả chất rắn, chất lỏng và chất khí.'},
+{id:30,type:'mcq',topic:'amthanh',q:'Khi muốn giảm tiếng ồn trong lớp học, chúng ta nên làm gì?',
+ o:[['Nói chuyện riêng trong giờ học.',0],['Kéo lê bàn ghế trên sàn.',0],['Giữ trật tự, nói vừa đủ nghe và không gây tiếng động lớn.',1],['Mở nhạc thật to trong lớp.',0]],
+ ex:'Giữ trật tự, không kéo lê bàn ghế, không mở loa to — vừa đỡ ồn vừa bảo vệ tai.'},
+
+/* ---------- Dạng 2: Đúng - Sai ---------- */
+{id:31,type:'tf',topic:'nuoc',q:'Các nhận định sau về tính chất và vai trò của nước:',
+ s:[['Nước không có hình dạng nhất định mà có hình dạng của vật chứa nó.',1],
+    ['Nước không thể hòa tan được bất cứ chất nào.',0],
+    ['Nước cần thiết đối với đời sống của con người, động vật và thực vật.',1],
+    ['Nước chỉ tồn tại ở thể lỏng trong tự nhiên.',0]],
+ ex:'Nước hòa tan được một số chất (muối, đường) và tồn tại ở cả ba thể: rắn, lỏng, khí.'},
+{id:32,type:'tf',topic:'nuoc',q:'Các nhận định sau về sự chuyển thể và vòng tuần hoàn của nước:',
+ s:[['Nước đá tan thành nước là sự nóng chảy.',1],
+    ['Hơi nước gặp lạnh ngưng tụ thành những giọt nước.',1],
+    ['Nước trong ao, hồ không bao giờ bay hơi.',0],
+    ['Mưa là một hiện tượng có liên quan đến vòng tuần hoàn của nước trong tự nhiên.',1]],
+ ex:'Nước ở ao, hồ vẫn bay hơi hằng ngày nhờ nhiệt của Mặt Trời — đó là bước đầu của vòng tuần hoàn.'},
+{id:33,type:'tf',topic:'khongkhi',q:'Các nhận định sau về không khí:',
+ s:[['Không khí có ở khắp nơi xung quanh chúng ta.',1],
+    ['Không khí không chiếm chỗ.',0],
+    ['Khí ni-tơ chiếm tỉ lệ lớn nhất trong không khí.',1],
+    ['Con người có thể sống lâu dài mà không cần không khí.',0]],
+ ex:'Không khí có khối lượng và chiếm chỗ (thổi bóng bay là thấy ngay), và con người không thể sống thiếu không khí.'},
+{id:34,type:'tf',topic:'anhsang',q:'Các nhận định sau về ánh sáng:',
+ s:[['Ánh sáng truyền theo đường thẳng trong môi trường trong suốt và đồng tính.',1],
+    ['Mọi vật chúng ta nhìn thấy đều tự phát ra ánh sáng.',0],
+    ['Ánh sáng rất cần thiết đối với sự sống của thực vật.',1],
+    ['Đọc sách ở nơi thiếu ánh sáng có thể gây hại cho mắt.',1]],
+ ex:'Chỉ nguồn sáng mới tự phát sáng; phần lớn vật ta thấy là do hắt lại ánh sáng.'},
+{id:35,type:'tf',topic:'amthanh',q:'Các nhận định sau về âm thanh:',
+ s:[['Âm thanh được tạo ra khi vật rung động.',1],
+    ['Âm thanh không thể truyền qua chất rắn.',0],
+    ['Khi vật ngừng rung động, nguồn âm có thể ngừng phát ra âm thanh.',1],
+    ['Tiếng ồn quá lớn có thể ảnh hưởng đến sức khỏe và khả năng nghe.',1]],
+ ex:'Âm thanh truyền qua chất rắn rất tốt — áp tai xuống mặt bàn sẽ nghe rõ tiếng gõ ở đầu bàn kia.'},
+
+/* ---------- Dạng 3: Chọn nhiều đáp án ---------- */
+{id:36,type:'ms',topic:'nuoc',q:'Những việc làm nào góp phần tiết kiệm và bảo vệ nguồn nước?',
+ o:[['Khóa vòi nước sau khi sử dụng.',1],['Xả rác xuống ao, hồ.',0],['Tái sử dụng nước phù hợp khi có thể.',1],['Báo người lớn khi phát hiện đường ống nước bị rò rỉ.',1]],
+ ex:'Xả rác xuống ao hồ làm ô nhiễm nguồn nước, nên đó là việc không được làm.'},
+{id:37,type:'ms',topic:'nuoc',q:'Những hiện tượng nào liên quan đến sự bay hơi của nước?',
+ o:[['Quần áo ướt phơi ngoài nắng dần khô.',1],['Nước trong cốc để lâu bị vơi đi.',1],['Nước để trong ngăn đá đông thành đá.',0],['Vũng nước sau cơn mưa dần biến mất khi trời nắng.',1]],
+ ex:'Nước đông thành đá là sự đông đặc (lỏng sang rắn), không phải bay hơi.'},
+{id:38,type:'ms',topic:'khongkhi',q:'Những việc làm nào góp phần bảo vệ bầu không khí trong lành?',
+ o:[['Trồng và chăm sóc cây xanh.',1],['Đốt rác thải nhựa ngoài trời.',0],['Sử dụng phương tiện giao thông công cộng khi phù hợp.',1],['Không hút thuốc lá nơi công cộng.',1]],
+ ex:'Đốt rác nhựa ngoài trời sinh ra khói độc, làm ô nhiễm không khí.'},
+{id:39,type:'ms',topic:'anhsang',q:'Những trường hợp nào cần có ánh sáng để thực hiện thuận lợi?',
+ o:[['Đọc sách.',1],['Quan sát và nhận biết màu sắc của đồ vật.',1],['Nghe tiếng chim hót.',0],['Quan sát đường đi khi tham gia giao thông.',1]],
+ ex:'Nghe tiếng chim hót là việc của tai, không cần ánh sáng.'},
+{id:40,type:'ms',topic:'amthanh',q:'Những việc làm nào giúp hạn chế tác hại của tiếng ồn?',
+ o:[['Đóng cửa khi bên ngoài có tiếng ồn lớn.',1],['Sử dụng vật liệu cách âm phù hợp.',1],['Mở loa thật to để át tiếng ồn.',0],['Không bấm còi xe tùy tiện.',1]],
+ ex:'Mở loa to để át tiếng ồn chỉ làm tổng tiếng ồn tăng thêm và hại tai hơn.'},
+
+/* ---------- Dạng 4: Nối cột ---------- */
+{id:41,type:'match',topic:'nuoc',q:'Nối hiện tượng với tên gọi thích hợp.',
+ p:[['Nước đá tan thành nước','Nóng chảy'],['Nước lỏng biến thành hơi nước','Bay hơi'],['Hơi nước tạo thành giọt nước','Ngưng tụ'],['Nước lỏng biến thành nước đá','Đông đặc']],
+ ex:'Rắn → lỏng: nóng chảy. Lỏng → khí: bay hơi. Khí → lỏng: ngưng tụ. Lỏng → rắn: đông đặc.'},
+{id:42,type:'match',topic:'khongkhi',q:'Nối thành phần của không khí với đặc điểm phù hợp.',
+ p:[['Khí ni-tơ','Chiếm tỉ lệ lớn nhất trong không khí'],['Khí ô-xi','Cần thiết cho sự cháy và hô hấp'],['Khí các-bô-níc','Được cây xanh sử dụng trong quang hợp'],['Hơi nước','Có lượng thay đổi tùy điều kiện môi trường']],
+ ex:'Ni-tơ nhiều nhất (78%), ô-xi (21%) cho hô hấp và sự cháy, các-bô-níc cho cây quang hợp, hơi nước thay đổi theo thời tiết.'},
+{id:43,type:'match',topic:'giobao',q:'Nối hiện tượng với nguyên nhân hoặc đặc điểm phù hợp.',
+ p:[['Cờ bay phấp phới','Không khí chuyển động'],['Nước trong nồi sôi bốc hơi','Nước chuyển từ thể lỏng sang thể khí'],['Giọt nước đọng bên ngoài cốc nước lạnh','Hơi nước trong không khí ngưng tụ'],['Nước đá tan','Nước chuyển từ thể rắn sang thể lỏng']],
+ ex:'Cờ bay là do gió — tức không khí chuyển động. Ba hiện tượng còn lại là ba kiểu chuyển thể của nước.'},
+{id:44,type:'match',topic:'anhsang',q:'Nối hoạt động với vai trò của ánh sáng.',
+ p:[['Con người đọc sách','Giúp con người nhìn thấy chữ'],['Cây xanh phát triển','Giúp cây tạo chất dinh dưỡng'],['Quan sát màu sắc của hoa','Giúp nhận biết màu sắc của vật'],['Đi lại vào ban đêm khi có đèn','Giúp nhìn rõ đường đi']],
+ ex:'Với người, ánh sáng để nhìn; với cây, ánh sáng để quang hợp tạo chất dinh dưỡng.'},
+{id:45,type:'match',topic:'amthanh',q:'Nối nguồn âm với cách tạo ra âm thanh.',
+ p:[['Mặt trống','Mặt trống rung động'],['Dây đàn ghi-ta','Dây đàn rung động'],['Chuông','Chuông rung động'],['Dây thanh quản','Dây thanh quản rung động']],
+ ex:'Mọi nguồn âm đều phát ra âm thanh nhờ rung động.'},
+
+/* ---------- Dạng 5: Điền từ ---------- */
+{id:46,type:'fill',topic:'nuoc',q:'Nước đá chuyển từ thể rắn sang thể lỏng gọi là sự ___',ans:'nóng chảy',
+ ex:'Rắn sang lỏng là sự nóng chảy; ngược lại, lỏng sang rắn là sự đông đặc.'},
+{id:47,type:'fill',topic:'khongkhi',q:'Trong không khí, khí ___ chiếm tỉ lệ lớn nhất.',ans:'ni-tơ',
+ ex:'Ni-tơ khoảng 78%, ô-xi khoảng 21%.'},
+{id:48,type:'fill',topic:'anhsang',q:'Cây xanh cần ánh sáng để thực hiện quá trình ___',ans:'quang hợp',
+ ex:'Quang hợp giúp cây tạo chất dinh dưỡng để sinh trưởng.'},
+{id:49,type:'fill',topic:'anhsang',q:'Trong môi trường trong suốt và đồng tính, ánh sáng truyền theo ___',ans:'đường thẳng',
+ ex:'Vì ánh sáng truyền theo đường thẳng nên mới có bóng của vật.'},
+{id:50,type:'fill',topic:'amthanh',q:'Âm thanh được tạo ra khi vật ___',ans:'rung động',
+ ex:'Vật rung động thì phát ra âm thanh; ngừng rung thì âm thanh tắt.'}
+];
+
+/* ---------- 20 thẻ tự luận ---------- */
+var ESSAYS = [
+{id:1,topic:'nuoc',q:'Nêu các tính chất của nước.',a:['Nước là chất lỏng, không màu, không mùi, không vị.','Nước không có hình dạng nhất định, mang hình dạng của vật chứa nó.','Nước chảy từ cao xuống thấp và lan ra mọi phía.','Nước hòa tan được một số chất như muối, đường.']},
+{id:2,topic:'nuoc',q:'Nước tồn tại ở những thể nào? Lấy ví dụ mỗi thể.',a:['Thể rắn: nước đá, băng tuyết.','Thể lỏng: nước sông, hồ, ao, biển.','Thể khí: hơi nước trong không khí.']},
+{id:3,topic:'nuoc',q:'Trình bày sự chuyển thể của nước: a) nước đá tan; b) nước đun sôi tạo hơi; c) hơi nước gặp lạnh.',a:['a) Nước đá tan thành nước: sự nóng chảy (rắn sang lỏng).','b) Nước đun sôi tạo thành hơi nước: sự bay hơi (lỏng sang khí).','c) Hơi nước gặp lạnh tạo thành giọt nước: sự ngưng tụ (khí sang lỏng).']},
+{id:4,topic:'nuoc',q:'Mô tả vòng tuần hoàn của nước trong tự nhiên.',a:['Nhờ nhiệt của Mặt Trời, nước ở sông, hồ, biển bay hơi vào không khí.','Hơi nước bay lên cao, gặp lạnh ngưng tụ thành những đám mây.','Khi các giọt nước trong mây đủ lớn, chúng rơi xuống tạo thành mưa.','Nước mưa lại chảy vào sông, hồ, biển rồi tiếp tục vòng tuần hoàn.']},
+{id:5,topic:'nuoc',q:'Nêu ba nguyên nhân gây ô nhiễm nguồn nước và ba việc làm bảo vệ nguồn nước.',a:['Nguyên nhân: vứt rác xuống ao, hồ, sông, suối.','Nguyên nhân: xả nước thải sinh hoạt, nước thải công nghiệp chưa qua xử lí.','Nguyên nhân: dùng hóa chất, thuốc bảo vệ thực vật không đúng cách.','Việc làm: không vứt rác xuống sông, hồ.','Việc làm: xử lí nước thải trước khi thải ra môi trường.','Việc làm: dùng nước tiết kiệm, giữ vệ sinh nguồn nước.']},
+{id:6,topic:'nuoc',q:'Nêu một số cách làm sạch nước và tác dụng của từng cách.',a:['Lắng: để nước đứng yên một thời gian cho chất bẩn nặng lắng xuống đáy.','Lọc: cho nước qua cát, sỏi, than hoạt tính để giữ lại chất bẩn.','Đun sôi: tiêu diệt phần lớn vi sinh vật gây bệnh.','Lưu ý: lắng, lọc hay đun sôi không loại bỏ được mọi chất độc hại, nên cần dùng nguồn nước đã được xử lí và kiểm tra an toàn.']},
+{id:7,topic:'khongkhi',q:'Không khí có ở đâu? Nêu một số tính chất của không khí.',a:['Không khí có ở khắp nơi xung quanh chúng ta, trong các vật rỗng và khoảng trống.','Không màu, không mùi, không vị.','Không có hình dạng nhất định.','Có thể bị nén lại hoặc giãn ra.','Có khối lượng và chiếm chỗ.']},
+{id:8,topic:'khongkhi',q:'Không khí gồm những thành phần chủ yếu nào? Thành phần nào nhiều nhất, thành phần nào cần cho hô hấp và sự cháy?',a:['Khí ni-tơ chiếm khoảng 78%.','Khí ô-xi chiếm khoảng 21%.','Các khí khác (có các-bô-níc và hơi nước) chiếm khoảng 1%.','Ni-tơ chiếm tỉ lệ lớn nhất; ô-xi cần thiết cho sự hô hấp và sự cháy.']},
+{id:9,topic:'khongkhi',q:'Nêu vai trò của không khí đối với con người, động vật và thực vật.',a:['Với con người và động vật: cung cấp ô-xi cho quá trình hô hấp.','Với thực vật: cung cấp các-bô-níc để quang hợp và ô-xi để hô hấp.','Không khí giúp duy trì sự sống và hoạt động của sinh vật trên Trái Đất.']},
+{id:10,topic:'khongkhi',q:'Kể bốn nguyên nhân gây ô nhiễm không khí và bốn việc làm bảo vệ bầu không khí.',a:['Nguyên nhân: khói bụi từ phương tiện giao thông; khói từ nhà máy; đốt rác, đốt rơm rạ; bụi từ công trình xây dựng.','Việc làm: trồng và chăm sóc cây xanh.','Việc làm: không đốt rác bừa bãi.','Việc làm: dùng phương tiện giao thông công cộng khi phù hợp.','Việc làm: thu gom, xử lí rác và khí thải đúng quy định.']},
+{id:11,topic:'giobao',q:'Gió được hình thành như thế nào? Nêu một số tác dụng của gió.',a:['Gió được hình thành do không khí chuyển động.','Giúp làm mát, thông thoáng nhà cửa.','Giúp phơi khô quần áo, nông sản.','Giúp thuyền buồm di chuyển.','Có thể dùng để sản xuất điện.']},
+{id:12,topic:'giobao',q:'Bão có thể gây ra những thiệt hại gì?',a:['Làm đổ cây cối, tốc mái nhà, hư hỏng công trình.','Gây mưa lớn, ngập lụt, sạt lở đất.','Làm hư hại mùa màng, vật nuôi.','Gây thiệt hại tài sản và có thể đe dọa tính mạng con người.']},
+{id:13,topic:'giobao',q:'Khi có thông báo sắp xảy ra bão, em và gia đình cần làm gì?',a:['Theo dõi dự báo thời tiết và hướng dẫn của chính quyền.','Gia cố nhà cửa, đóng chặt cửa, chằng chống mái nhà.','Cất giữ đồ đạc; chuẩn bị lương thực, nước uống, đèn pin, thuốc cần thiết.','Không ra ngoài khi bão đang diễn ra.','Tránh xa cây to, cột điện, vùng ngập nước và nơi có nguy cơ sạt lở.','Sẵn sàng sơ tán khi có yêu cầu của cơ quan chức năng.']},
+{id:14,topic:'anhsang',q:'Nguồn sáng là gì? Kể tên bốn nguồn sáng.',a:['Nguồn sáng là vật tự phát ra ánh sáng.','Mặt Trời.','Ngọn nến đang cháy.','Bóng đèn đang sáng.','Đèn pin đang bật.']},
+{id:15,topic:'anhsang',q:'Ánh sáng truyền theo đường nào? Nêu một thí nghiệm chứng minh.',a:['Trong môi trường trong suốt, ánh sáng truyền theo đường thẳng.','Chuẩn bị ba tấm bìa có đục lỗ nhỏ ở giữa và một chiếc đèn pin.','Đặt ba tấm bìa sao cho các lỗ thẳng hàng rồi chiếu đèn pin qua các lỗ.','Khi các lỗ thẳng hàng thì thấy ánh sáng truyền qua; dịch một tấm bìa cho lệch đi thì ánh sáng không qua được cả ba lỗ.','Kết luận: ánh sáng truyền theo đường thẳng.']},
+{id:16,topic:'anhsang',q:'Ánh sáng có vai trò thế nào với con người, động vật và thực vật?',a:['Con người: nhìn thấy và nhận biết các vật, phục vụ học tập, lao động, sinh hoạt.','Động vật: nhìn thấy, tìm kiếm thức ăn và định hướng di chuyển.','Thực vật: cung cấp năng lượng cho quang hợp, tạo chất dinh dưỡng và phát triển.']},
+{id:17,topic:'anhsang',q:'Em cần làm gì để bảo vệ mắt và dùng ánh sáng hợp lí?',a:['Học tập ở nơi có đủ ánh sáng.','Ngồi đúng tư thế, giữ khoảng cách phù hợp khi đọc sách.','Không đọc sách ở nơi quá tối hoặc quá sáng.','Không nhìn trực tiếp vào Mặt Trời hoặc nguồn sáng mạnh.','Hạn chế dùng thiết bị điện tử quá lâu, cho mắt nghỉ ngơi hợp lí.']},
+{id:18,topic:'amthanh',q:'Âm thanh được tạo ra như thế nào? Nêu ba ví dụ.',a:['Âm thanh được tạo ra khi vật rung động.','Mặt trống rung động khi được gõ tạo ra tiếng trống.','Dây đàn rung động khi được gảy tạo ra tiếng đàn.','Dây thanh quản rung động khi nói tạo ra tiếng nói.']},
+{id:19,topic:'amthanh',q:'Âm thanh truyền qua những môi trường nào? Lấy ví dụ.',a:['Chất khí: tiếng nói truyền qua không khí đến tai ta.','Chất lỏng: tiếng gõ có thể nghe được ở dưới nước.','Chất rắn: áp tai vào mặt bàn, nghe được tiếng gõ truyền qua mặt bàn.']},
+{id:20,topic:'amthanh',q:'Tiếng ồn lớn gây tác hại gì? Nêu năm việc làm hạn chế tiếng ồn.',a:['Tác hại: gây khó chịu, mệt mỏi; mất tập trung; ảnh hưởng giấc ngủ; kéo dài có thể làm suy giảm thính lực.','Không nói quá to, không la hét trong lớp học.','Không mở ti vi, loa đài quá lớn.','Không bấm còi xe tùy tiện.','Đóng cửa hoặc dùng vật liệu cách âm khi cần.','Dùng thiết bị bảo vệ tai khi ở nơi có tiếng ồn lớn.']}
+];
+
+/* ================== ENGINE ================== */
+(function(){
+'use strict';
+
+/* ---------- bộ nhớ trên máy ---------- */
+var LS='tep.khoahoc.v1';
+var store={sound:true,timed:false,best:0,wrong:[]};
+try{var raw=localStorage.getItem(LS);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){if(typeof p.sound==='boolean')store.sound=p.sound;if(typeof p.timed==='boolean')store.timed=p.timed;if(typeof p.best==='number')store.best=p.best;if(Object.prototype.toString.call(p.wrong)==='[object Array]')store.wrong=p.wrong;}}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+
+/* ---------- tiện ích ---------- */
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ic(id){return '<svg aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function byId(id){for(var i=0;i<Q.length;i++)if(Q[i].id===id)return Q[i];return null}
+function nameOf(list,k){for(var i=0;i<list.length;i++)if(list[i].k===k)return list[i].n;return ''}
+var LET=['A','B','C','D','E'],ABC=['a','b','c','d','e'];
+
+/* ---------- âm thanh (tự tạo bằng Web Audio) ---------- */
+var actx=null;
+function ac(){if(!store.sound)return null;try{if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;actx=new AC()}if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
+function beep(f,t0,dur,type,g,to){var a=ac();if(!a)return;try{
+  var o=a.createOscillator(),gn=a.createGain(),t=a.currentTime+t0;
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+  if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  gn.gain.setValueAtTime(0.0001,t);gn.gain.linearRampToValueAtTime(g||.14,t+.02);
+  gn.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+dur+.05);
+}catch(e){}}
+var sfx={
+  pick:function(){beep(760,0,.07,'triangle',.05)},
+  right:function(){[523.25,659.25,784,1046.5].forEach(function(f,i){beep(f,i*.07,.3,'triangle',.13)})},
+  wrong:function(){beep(320,0,.2,'triangle',.11,230);beep(230,.17,.32,'triangle',.1,170)},
+  streak:function(){[784,988,1175,1568,1976].forEach(function(f,i){beep(f,i*.06,.34,'sine',.1)})},
+  finish:function(){[523.25,659.25,784,1046.5,1318.5].forEach(function(f,i){beep(f,i*.11,.5,'triangle',.12)});beep(261.6,.56,1,'sine',.07)},
+  flip:function(){beep(520,0,.09,'sine',.06,880)},
+  warn:function(){beep(900,0,.13,'sine',.07);beep(900,.2,.13,'sine',.07)},
+  timeup:function(){[720,580,440].forEach(function(f,i){beep(f,i*.19,.45,'triangle',.11)})}
+};
+function mmss(sec){var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+
+/* ---------- chuyển màn hình ---------- */
+var SCR=['home','quiz','result','cards'];
+function show(n){SCR.forEach(function(s){$(s).hidden=(s!==n)});try{window.scrollTo(0,0)}catch(e){}}
+
+/* ---------- âm thanh bật/tắt ---------- */
+function paintSound(){
+  var h=store.sound?'#i-sound':'#i-mute';
+  var a=$('soundIcon'),b=$('soundIcon2');
+  if(a)a.setAttribute('href',h);
+  if(b)b.setAttribute('href',h);
+  $('soundLabel').textContent='Âm thanh: '+(store.sound?'Bật':'Tắt');
+  $('soundToggle').setAttribute('aria-pressed',store.sound?'true':'false');
+}
+function toggleSound(){store.sound=!store.sound;save();paintSound();if(store.sound)sfx.pick()}
+
+/* ---------- đếm giờ như thi thật ---------- */
+var tmr=null;
+function paintTime(){
+  $('timeLabel').textContent='Đếm giờ: '+(store.timed?'Bật':'Tắt');
+  $('timeToggle').setAttribute('aria-pressed',store.timed?'true':'false');
+}
+function toggleTime(){store.timed=!store.timed;save();paintTime();buildHome();sfx.pick()}
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
+function setTimer(){
+  stopTimer();
+  var s=S.ses,box=$('clockBox');
+  $('quiz').classList.toggle('timed',!!(s&&s.endAt));
+  if(s&&s.endAt){box.hidden=false;tickTime();if(S.ses&&!S.ses.ended)tmr=setInterval(tickTime,500)}
+  else{box.hidden=true;box.classList.remove('warn')}
+}
+function tickTime(){
+  var s=S.ses;if(!s||!s.endAt||s.ended)return;
+  var left=Math.max(0,Math.round((s.endAt-Date.now())/1000));
+  $('clockVal').textContent=mmss(left);
+  var box=$('clockBox');
+  if(left<=60){box.classList.add('warn');if(!s.warned){s.warned=true;sfx.warn()}}
+  else box.classList.remove('warn');
+  if(left<=0)timeUp();
+}
+function timeUp(){
+  var s=S.ses;if(!s||s.ended)return;
+  s.timeout=true;stopTimer();sfx.timeup();results();
+}
+
+/* ---------- trang chủ ---------- */
+function countTopic(k){var n=0;for(var i=0;i<Q.length;i++)if(Q[i].topic===k)n++;return n}
+function countType(k){var n=0;for(var i=0;i<Q.length;i++)if(Q[i].type===k)n++;return n}
+function tile(cls,color,icon,title,sub,cnt){
+  var b=el('button',cls);b.type='button';
+  b.innerHTML='<span class="ic '+color+'">'+ic(icon)+'</span><span class="tl"><b>'+esc(title)+'</b>'+
+    (sub?'<span>'+esc(sub)+'</span>':'')+'</span>'+(cnt?'<span class="cnt">'+esc(cnt)+'</span>':'');
+  return b;
+}
+function buildHome(){
+  var tg=$('topicGrid');tg.innerHTML='';
+  TOPICS.forEach(function(t){
+    var b=tile('tile',t.c,t.ic,t.n,t.d,countTopic(t.k)+' câu');
+    b.addEventListener('click',function(){start({kind:'topic',val:t.k})});
+    tg.appendChild(b);
+  });
+  var yg=$('typeGrid');yg.innerHTML='';
+  TYPES.forEach(function(t){
+    var b=tile('tile sm',t.c,t.ic,t.n,'',countType(t.k)+' câu');
+    b.addEventListener('click',function(){start({kind:'type',val:t.k})});
+    yg.appendChild(b);
+  });
+  var eg=$('extraGrid');eg.innerHTML='';
+  var b1=tile('tile','c-exam','i-exam','Thi thử cả đề',
+    store.timed?'50 câu theo thứ tự đề, đếm giờ 50 phút':'Làm 50 câu theo đúng thứ tự đề','50 câu');
+  b1.addEventListener('click',function(){start({kind:'all'})});
+  eg.appendChild(b1);
+  var nw=store.wrong.filter(function(id){return !!byId(id)}).length;
+  var b2=tile('tile','c-wrong','i-again','Ôn lại câu sai',nw?'Những câu Tép từng làm sai':'Chưa có câu nào sai',nw?nw+' câu':'trống');
+  if(!nw)b2.disabled=true;
+  b2.addEventListener('click',function(){start({kind:'wrong'})});
+  eg.appendChild(b2);
+  var b3=tile('tile','c-cards','i-cards','Thẻ tự luận','Tự trả lời rồi lật xem đáp án mẫu','20 thẻ');
+  b3.addEventListener('click',function(){openCards()});
+  eg.appendChild(b3);
+  $('bestVal').textContent=store.best?store.best+'/50 câu':'chưa có';
+  paintSound();paintTime();
+}
+
+/* ---------- phiên làm bài ---------- */
+var S={ses:null,cur:null};
+function idsOf(spec){
+  var r=[],i;
+  if(spec.kind==='all'){for(i=0;i<Q.length;i++)r.push(Q[i].id);return r}
+  if(spec.kind==='topic'){for(i=0;i<Q.length;i++)if(Q[i].topic===spec.val)r.push(Q[i].id);return shuffle(r)}
+  if(spec.kind==='type'){for(i=0;i<Q.length;i++)if(Q[i].type===spec.val)r.push(Q[i].id);return shuffle(r)}
+  if(spec.kind==='wrong'){return store.wrong.filter(function(id){return !!byId(id)})}
+  return r;
+}
+function titleOf(spec){
+  if(spec.kind==='all')return 'Thi thử cả đề';
+  if(spec.kind==='topic')return nameOf(TOPICS,spec.val);
+  if(spec.kind==='type')return nameOf(TYPES,spec.val);
+  return 'Ôn lại câu sai';
+}
+function start(spec){
+  var ids=idsOf(spec);if(!ids.length)return;
+  var ses={spec:spec,ids:ids,i:0,ok:0,streak:0,bestStreak:0,missed:[],title:titleOf(spec)};
+  if(store.timed){ses.limit=Math.max(300,ids.length*60);ses.endAt=Date.now()+ses.limit*1000}
+  S.ses=ses;
+  sfx.pick();show('quiz');render();setTimer();
+}
+function addWrong(id){if(store.wrong.indexOf(id)<0){store.wrong.push(id);save()}}
+function dropWrong(id){var k=store.wrong.indexOf(id);if(k>=0){store.wrong.splice(k,1);save()}}
+function updStreak(){
+  var s=S.ses,box=$('streakBox');
+  if(s&&s.streak>=2){box.hidden=false;$('streakVal').textContent=s.streak}else{box.hidden=true}
+}
+function bar(done){
+  var s=S.ses;$('barFill').style.width=Math.round(done/s.ids.length*100)+'%';
+}
+
+function render(){
+  var s=S.ses,q=byId(s.ids[s.i]);
+  S.cur={q:q,locked:false};
+  $('qType').textContent=nameOf(TYPES,q.type);
+  $('qNum').textContent='Câu '+q.id;
+  $('qTopic').textContent=nameOf(TOPICS,q.topic);
+  $('qText').textContent=q.q;
+  $('progTxt').textContent=(s.i+1)+'/'+s.ids.length;
+  bar(s.i);updStreak();
+  var fb=$('fb');fb.hidden=true;fb.className='';fb.innerHTML='';
+  var body=$('qBody');body.innerHTML='';
+  $('qcard').classList.remove('locked','shake');
+  $('nextBtn').hidden=true;
+  var cb=$('checkBtn');cb.hidden=false;cb.disabled=true;cb.textContent='Kiểm tra';
+  var hint=$('qHint');hint.hidden=true;
+  if(q.type==='mcq'){cb.hidden=true;renderMcq(q,body)}
+  else if(q.type==='tf'){hint.hidden=false;hint.textContent='Chọn Đ nếu nhận định đúng, S nếu sai — cho cả bốn ý.';renderTf(q,body)}
+  else if(q.type==='ms'){hint.hidden=false;hint.textContent='Câu này có từ hai đáp án đúng trở lên.';renderMs(q,body)}
+  else if(q.type==='match'){hint.hidden=false;hint.textContent='Chạm một ý ở cột A rồi chạm ý tương ứng ở cột B. Chạm lại để bỏ nối.';renderMatch(q,body)}
+  else if(q.type==='fill'){hint.hidden=false;hint.textContent='Chọn từ trong khung để điền vào chỗ trống.';renderFill(q,body)}
+}
+
+/* ---- dạng 1: chọn một đáp án ---- */
+function renderMcq(q,host){
+  var opts=shuffle(q.o);S.cur.opts=opts;
+  var wrap=el('div','opts');
+  opts.forEach(function(o,i){
+    var b=el('button','opt');b.type='button';
+    b.innerHTML='<span class="k">'+LET[i]+'</span><span>'+esc(o[0])+'</span>';
+    b.addEventListener('click',function(){
+      for(var j=0;j<opts.length;j++){
+        if(opts[j][1])wrap.children[j].classList.add('ok');
+        else if(j===i)wrap.children[j].classList.add('no');
+      }
+      var key='';for(var k=0;k<opts.length;k++)if(opts[k][1])key=LET[k]+'. '+opts[k][0];
+      done(!!opts[i][1],'<p><span class="key">Đáp án đúng:</span> '+esc(key)+'</p>');
+    });
+    wrap.appendChild(b);
+  });
+  host.appendChild(wrap);
+}
+
+/* ---- dạng 2: đúng - sai ---- */
+function renderTf(q,host){
+  var pick=[null,null,null,null];S.cur.pick=pick;
+  var wrap=el('div','tf');
+  q.s.forEach(function(st,i){
+    var row=el('div','tf-row');
+    row.innerHTML='<span class="ltr">'+ABC[i]+')</span><p>'+esc(st[0])+'</p>'+
+      '<span class="tf-btns"><button class="tf-b" type="button" data-v="1" aria-label="Đúng">Đ</button>'+
+      '<button class="tf-b" type="button" data-v="0" aria-label="Sai">S</button></span>';
+    var bs=row.querySelectorAll('.tf-b');
+    [].forEach.call(bs,function(b){
+      b.addEventListener('click',function(){
+        pick[i]=(b.getAttribute('data-v')==='1');
+        [].forEach.call(bs,function(x){x.classList.remove('on')});
+        b.classList.add('on');sfx.pick();
+        var full=true;for(var k=0;k<pick.length;k++)if(pick[k]===null)full=false;
+        $('checkBtn').disabled=!full;
+      });
+    });
+    wrap.appendChild(row);
+  });
+  host.appendChild(wrap);S.cur.wrap=wrap;
+}
+function checkTf(){
+  var q=S.cur.q,pick=S.cur.pick,wrap=S.cur.wrap,ok=true,li='';
+  q.s.forEach(function(st,i){
+    var right=(pick[i]===(st[1]===1));
+    if(!right)ok=false;
+    wrap.children[i].classList.add(right?'ok':'no');
+    li+='<li>'+ABC[i]+') <span class="key">'+(st[1]===1?'Đ':'S')+'</span> — '+esc(st[0])+'</li>';
+  });
+  done(ok,'<p><span class="key">Đáp án đúng:</span></p><ul>'+li+'</ul>');
+}
+
+/* ---- dạng 3: chọn nhiều đáp án ---- */
+function renderMs(q,host){
+  var opts=shuffle(q.o);S.cur.opts=opts;
+  var sel=[];S.cur.sel=sel;
+  var wrap=el('div','opts');S.cur.wrap=wrap;
+  opts.forEach(function(o,i){
+    var b=el('button','opt');b.type='button';
+    b.innerHTML='<span class="k">'+LET[i]+'</span><span>'+esc(o[0])+'</span>';
+    b.addEventListener('click',function(){
+      var k=sel.indexOf(i);
+      if(k>=0){sel.splice(k,1);b.classList.remove('sel')}else{sel.push(i);b.classList.add('sel')}
+      sfx.pick();$('checkBtn').disabled=sel.length===0;
+    });
+    wrap.appendChild(b);
+  });
+  host.appendChild(wrap);
+}
+function checkMs(){
+  var opts=S.cur.opts,sel=S.cur.sel,wrap=S.cur.wrap,ok=true,key=[];
+  opts.forEach(function(o,i){
+    var picked=sel.indexOf(i)>=0,right=!!o[1];
+    if(right)key.push(LET[i]+'. '+o[0]);
+    if(picked!==right)ok=false;
+    if(right)wrap.children[i].classList.add('ok');
+    else if(picked)wrap.children[i].classList.add('no');
+  });
+  done(ok,'<p><span class="key">Đáp án đúng:</span></p><ul><li>'+key.map(esc).join('</li><li>')+'</li></ul>');
+}
+
+/* ---- dạng 4: nối cột ---- */
+function renderMatch(q,host){
+  var right=shuffle(q.p.map(function(p,i){return {t:p[1],i:i}}));
+  S.cur.right=right;S.cur.pairs={};S.cur.selL=null;
+  var m=el('div','match'),lc=el('div','mcol'),rc=el('div','mcol');
+  lc.appendChild(el('div','mhead','Cột A'));rc.appendChild(el('div','mhead','Cột B'));
+  q.p.forEach(function(p,i){
+    var b=el('button','mitem');b.type='button';
+    b.innerHTML='<span class="tag">'+(i+1)+'</span><span>'+esc(p[0])+'</span>';
+    b.addEventListener('click',function(){clickL(i)});
+    lc.appendChild(b);
+  });
+  right.forEach(function(r,j){
+    var b=el('button','mitem');b.type='button';
+    b.innerHTML='<span class="tag">'+ABC[j]+'</span><span>'+esc(r.t)+'</span>';
+    b.addEventListener('click',function(){clickR(j)});
+    rc.appendChild(b);
+  });
+  m.appendChild(lc);m.appendChild(rc);host.appendChild(m);
+  S.cur.lc=lc;S.cur.rc=rc;
+  function clickL(i){
+    sfx.pick();
+    if(S.cur.pairs[i]!=null){delete S.cur.pairs[i];S.cur.selL=null}
+    else S.cur.selL=(S.cur.selL===i?null:i);
+    paintMatch();
+  }
+  function clickR(j){
+    sfx.pick();
+    var owner=null;
+    for(var k in S.cur.pairs)if(S.cur.pairs[k]===j)owner=k;
+    if(owner!==null){delete S.cur.pairs[owner]}
+    else if(S.cur.selL!=null){S.cur.pairs[S.cur.selL]=j;S.cur.selL=null}
+    paintMatch();
+  }
+}
+function paintMatch(){
+  var n=S.cur.q.p.length,i;
+  for(i=0;i<n;i++){
+    var L=S.cur.lc.children[i+1];
+    L.className='mitem';
+    if(S.cur.selL===i)L.classList.add('active');
+    if(S.cur.pairs[i]!=null)L.classList.add('p'+i);
+  }
+  for(i=0;i<n;i++)S.cur.rc.children[i+1].className='mitem';
+  for(var k in S.cur.pairs){
+    var j=S.cur.pairs[k];
+    S.cur.rc.children[j+1].classList.add('p'+k);
+  }
+  var cnt=0;for(var z in S.cur.pairs)cnt++;
+  $('checkBtn').disabled=(cnt!==n);
+}
+function checkMatch(){
+  var q=S.cur.q,right=S.cur.right,ok=true,li='';
+  for(var i=0;i<q.p.length;i++){
+    var j=S.cur.pairs[i],good=(j!=null&&right[j].i===i);
+    if(!good)ok=false;
+    S.cur.lc.children[i+1].classList.add(good?'ok':'no');
+    if(j!=null)S.cur.rc.children[j+1].classList.add(good?'ok':'no');
+    li+='<li><span class="key">'+(i+1)+'.</span> '+esc(q.p[i][0])+' → '+esc(q.p[i][1])+'</li>';
+  }
+  done(ok,'<p><span class="key">Cặp nối đúng:</span></p><ul>'+li+'</ul>');
+}
+
+/* ---- dạng 5: điền từ ---- */
+function renderFill(q,host){
+  S.cur.word=null;
+  var parts=q.q.split('___');
+  var line=el('p','blankline');
+  line.appendChild(document.createTextNode(parts[0]));
+  var slot=el('button','slot empty','. . . . . . . .');slot.type='button';
+  slot.setAttribute('aria-label','Chỗ trống cần điền');
+  line.appendChild(slot);
+  if(parts[1])line.appendChild(document.createTextNode(parts[1]));
+  host.appendChild(line);
+  var bank=el('div','bank');
+  shuffle(BANK).forEach(function(w){
+    var b=el('button','word',w);b.type='button';
+    b.addEventListener('click',function(){
+      [].forEach.call(bank.children,function(x){x.classList.remove('used')});
+      b.classList.add('used');S.cur.word=w;
+      slot.textContent=w;slot.classList.remove('empty');
+      sfx.pick();$('checkBtn').disabled=false;
+    });
+    bank.appendChild(b);
+  });
+  host.appendChild(bank);
+  slot.addEventListener('click',function(){
+    S.cur.word=null;slot.textContent='. . . . . . . .';slot.classList.add('empty');
+    [].forEach.call(bank.children,function(x){x.classList.remove('used')});
+    $('checkBtn').disabled=true;
+  });
+  S.cur.slot=slot;
+}
+function checkFill(){
+  var q=S.cur.q,ok=(S.cur.word||'').toLowerCase()===q.ans.toLowerCase();
+  S.cur.slot.classList.remove('empty');
+  S.cur.slot.classList.add(ok?'ok':'no');
+  if(!ok)S.cur.slot.textContent=S.cur.word;
+  done(ok,'<p><span class="key">Từ đúng:</span> '+esc(q.ans)+'</p>');
+}
+
+/* ---------- chấm một câu ---------- */
+function done(ok,keyHtml){
+  var s=S.ses,q=S.cur.q;
+  S.cur.locked=true;
+  $('qcard').classList.add('locked');
+  $('checkBtn').hidden=true;
+  var nb=$('nextBtn');nb.hidden=false;
+  nb.textContent=(s.i+1>=s.ids.length)?'Xem kết quả →':'Câu tiếp theo →';
+  if(ok){
+    s.ok++;s.streak++;if(s.streak>s.bestStreak)s.bestStreak=s.streak;
+    if(s.streak>=3&&s.streak%3===0)sfx.streak();else sfx.right();
+    dropWrong(q.id);
+  }else{
+    s.streak=0;s.missed.push(q.id);addWrong(q.id);
+    sfx.wrong();
+    var card=$('qcard');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+  }
+  updStreak();bar(s.i+1);
+  var fb=$('fb');
+  fb.className='fb '+(ok?'ok':'no');
+  var praise=['Chính xác!','Đúng rồi!','Giỏi quá!','Tuyệt vời!'];
+  var nope=['Chưa đúng rồi','Sai một chút thôi','Gần đúng rồi'];
+  var head=ok?praise[Math.floor(Math.random()*praise.length)]:nope[Math.floor(Math.random()*nope.length)];
+  var html='<h3>'+ic(ok?'i-ok':'i-no')+esc(head)+'</h3>';
+  if(!ok&&keyHtml)html+=keyHtml;
+  if(q.ex)html+='<p>'+esc(q.ex)+'</p>';
+  fb.innerHTML=html;fb.hidden=false;
+  nb.focus({preventScroll:true});
+}
+
+/* ---------- kết quả ---------- */
+function stars(n){
+  var box=$('stars');box.innerHTML='';
+  for(var i=0;i<3;i++){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 24 24');
+    if(i<n)s.setAttribute('class','on');
+    s.innerHTML='<use href="#i-star"/>';
+    box.appendChild(s);
+  }
+}
+function results(){
+  var s=S.ses,total=s.ids.length,pct=Math.round(s.ok/total*100);
+  s.ended=true;stopTimer();$('clockBox').classList.remove('warn');
+  show('result');
+  $('scoreVal').textContent=s.ok;
+  $('scoreOf').textContent='/'+total+' câu';
+  var n=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  stars(n);
+  $('resTitle').textContent=['Ôn thêm chút nữa nhé!','Khá rồi đó!','Giỏi lắm!','Tuyệt vời, Tép ơi!'][n];
+  var msg='Phần ôn: '+s.title+'. Đúng '+pct+'%';
+  if(s.bestStreak>=3)msg+=', có lúc đúng liền '+s.bestStreak+' câu';
+  msg+='.';
+  var answered=s.ok+s.missed.length;
+  if(s.missed.length)msg+=' '+s.missed.length+' câu sai đã được lưu vào mục "Ôn lại câu sai".';
+  else if(answered===total)msg+=' Không sai câu nào!';
+  if(s.limit){
+    var rem=s.timeout?0:Math.max(0,Math.round((s.endAt-Date.now())/1000));
+    msg=(s.timeout?'Hết giờ rồi! ':'')+msg+' Thời gian làm bài: '+mmss(s.limit-rem)+'/'+mmss(s.limit)+'.';
+    if(answered<total)msg+=' Còn '+(total-answered)+' câu chưa kịp làm.';
+  }
+  $('resMsg').textContent=msg;
+  var box=$('resWrong');box.innerHTML='';
+  if(s.missed.length){
+    box.appendChild(el('h3',null,'Những câu cần xem lại'));
+    s.missed.forEach(function(id){
+      var q=byId(id),r=el('div','rrow');
+      r.innerHTML='<b>Câu '+id+'</b><span>'+esc(q.q)+'</span>';
+      box.appendChild(r);
+    });
+    $('fixBtn').hidden=false;
+  }else{$('fixBtn').hidden=true}
+  if(s.spec.kind==='all'&&s.ok>store.best){store.best=s.ok;save()}
+  var m=$('resMascot');m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');
+  sfx.finish();
+  if(n>=2)confetti();
+  buildHome();
+}
+
+/* ---------- hoa giấy ---------- */
+function confetti(){
+  var c=$('confetti');if(!c||!c.getContext)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var box=c.parentNode,w=box.clientWidth,h=box.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+  c.width=w*dpr;c.height=h*dpr;
+  var g=c.getContext('2d');g.scale(dpr,dpr);
+  var cols=['#ffae22','#1fae77','#0e8fd4','#ff7a59','#7b5cff'],ps=[],i;
+  for(i=0;i<110;i++)ps.push({x:Math.random()*w,y:-20-Math.random()*h,s:4+Math.random()*6,
+    v:1.4+Math.random()*2.6,a:Math.random()*6.28,r:(Math.random()-.5)*.25,c:cols[i%cols.length]});
+  var t0=Date.now();
+  (function loop(){
+    var age=Date.now()-t0;g.clearRect(0,0,w,h);
+    ps.forEach(function(p){
+      p.y+=p.v;p.x+=Math.sin(p.a)*.8;p.a+=p.r;
+      g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;
+      g.globalAlpha=age>2600?Math.max(0,1-(age-2600)/900):1;
+      g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore();
+    });
+    if(age<3500)requestAnimationFrame(loop);else g.clearRect(0,0,w,h);
+  })();
+}
+
+/* ---------- thẻ tự luận ---------- */
+var C={i:0};
+function openCards(){C.i=0;sfx.pick();show('cards');renderCard()}
+function renderCard(){
+  var e=ESSAYS[C.i];
+  $('card3d').classList.remove('flip');
+  $('cardTopic').textContent=nameOf(TOPICS,e.topic);
+  $('cardNum').textContent='Tự luận câu '+e.id;
+  $('cardQ').textContent=e.q;
+  $('cardQ2').textContent=e.q;
+  var ul=$('cardA');ul.innerHTML='';
+  e.a.forEach(function(x){ul.appendChild(el('li',null,x))});
+  $('cardProg').textContent=(C.i+1)+'/'+ESSAYS.length;
+  $('barFill2').style.width=Math.round((C.i+1)/ESSAYS.length*100)+'%';
+}
+function flipCard(){$('card3d').classList.toggle('flip');sfx.flip()}
+function moveCard(d){
+  C.i=(C.i+d+ESSAYS.length)%ESSAYS.length;sfx.pick();renderCard();
+}
+
+/* ---------- nút bấm ---------- */
+$('soundToggle').addEventListener('click',toggleSound);
+$('soundBtn2').addEventListener('click',toggleSound);
+$('timeToggle').addEventListener('click',toggleTime);
+$('quitBtn').addEventListener('click',function(){stopTimer();if(S.ses)S.ses.ended=true;show('home');buildHome()});
+$('quitBtn2').addEventListener('click',function(){show('home');buildHome()});
+$('checkBtn').addEventListener('click',function(){
+  var t=S.cur.q.type;
+  if(t==='tf')checkTf();else if(t==='ms')checkMs();else if(t==='match')checkMatch();else if(t==='fill')checkFill();
+});
+$('nextBtn').addEventListener('click',function(){
+  var s=S.ses;s.i++;
+  if(s.i>=s.ids.length)results();else render();
+});
+$('againBtn').addEventListener('click',function(){start(S.ses.spec)});
+$('fixBtn').addEventListener('click',function(){start({kind:'wrong'})});
+$('homeBtn').addEventListener('click',function(){stopTimer();show('home');buildHome()});
+$('card3d').addEventListener('click',flipCard);
+$('prevCard').addEventListener('click',function(){moveCard(-1)});
+$('nextCard').addEventListener('click',function(){moveCard(1)});
+document.addEventListener('keydown',function(ev){
+  if(!$('quiz').hidden){
+    if(ev.key==='Enter'){
+      if(!$('nextBtn').hidden){$('nextBtn').click();ev.preventDefault()}
+      else if(!$('checkBtn').hidden&&!$('checkBtn').disabled){$('checkBtn').click();ev.preventDefault()}
+      return;
+    }
+    var n=parseInt(ev.key,10);
+    if(n>=1&&n<=5&&!S.cur.locked){
+      var opts=$('qBody').querySelectorAll('.opts .opt');
+      if(opts[n-1]){opts[n-1].click();ev.preventDefault()}
+    }
+  }else if(!$('cards').hidden){
+    if(ev.key==='ArrowRight'){moveCard(1)}
+    else if(ev.key==='ArrowLeft'){moveCard(-1)}
+    else if(ev.key===' '||ev.key==='Enter'){flipCard();ev.preventDefault()}
+  }
+});
+
+/* ---------- khởi động (giữ trạng thái khi app được cập nhật) ---------- */
+function boot(data){
+  buildHome();
+  if(data&&data.ses&&data.ses.ids&&data.ses.ids.length){
+    S.ses=data.ses;if(S.ses.i>=S.ses.ids.length)S.ses.i=S.ses.ids.length-1;
+    S.ses.ended=false;show('quiz');render();setTimer();
+  }else if(data&&data.cards!=null){
+    C.i=data.cards;show('cards');renderCard();
+  }else show('home');
+}
+try{
+  if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)
+    window.claude.hot.snapshot(function(){return {ses:S.ses,cards:$('cards').hidden?null:C.i}});
+  if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);
+  else boot((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+}catch(e){boot({})}
+})();
+</script>
+
+</body>
+</html>
