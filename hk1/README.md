@@ -8,4 +8,6 @@ App web ôn thi cuối học kì 1 lớp 4: Công nghệ, Tin học, Tiếng Anh
 
 Đáp án có nhãn "gợi ý của app" là phần đề cương không kèm đáp án.
 
+Giọng đọc thu sẵn do máy tính tạo bằng [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (giấy phép OpenRAIL-M), không phải giọng người thật.
+
 Mở app: https://tranvanhaids-dotcom.github.io/on-khoa-hoc-lop4/hk1/
